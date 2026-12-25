@@ -1,0 +1,30 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 助成を受けた研究機関
+  en: Award institutions
+description:
+  ja: |-
+    研究費の助成と、それを受けた研究機関の組です。1 行が 1 件の助成と 1 機関の組です。
+
+    - 複数の機関が受けた助成の金額は、機関ごとに分かれていません。機関ごとに合計すると重複します
+  en: |-
+    Pairs of a research award and an institution that received it. Each row is one award and one institution.
+
+    - When several institutions share an award, the amount is not split between them, so totals by institution count it more than once
+sources: [openalex]
+primary_key: [institution_id, award_id]
+columns:
+  - name: institution_id
+    title:
+      ja: 研究機関の ID
+      en: Institution ID
+    description:
+      ja: "organizations.institutions の institution_id と同じ値"
+      en: "Same as institution_id in organizations.institutions"
+  - name: award_id
+    title:
+      ja: 助成の ID
+      en: Award ID
+    description:
+      ja: "funding.awards の award_id と同じ値"
+      en: "Same as award_id in funding.awards"

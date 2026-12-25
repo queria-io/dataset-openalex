@@ -1,0 +1,45 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 研究機関の年ごとの論文数
+  en: Institution works by year
+description:
+  ja: |-
+    研究機関ごと・年ごとの、出した論文の数と、引用された数です。1 行が 1 機関の 1 年です。
+
+    - 2010 年からです。最新の年は途中までの数です
+  en: |-
+    Works published by each institution and citations it received, by year. Each row is one institution in one year.
+
+    - Starts in 2010. The latest year is incomplete
+sources: [openalex]
+primary_key: [institution_id, year]
+columns:
+  - name: institution_id
+    title:
+      ja: 研究機関の ID
+      en: Institution ID
+    description:
+      ja: "organizations.institutions の institution_id と同じ値"
+      en: "Same as institution_id in organizations.institutions"
+  - name: year
+    title:
+      ja: 年
+      en: Year
+  - name: works_count
+    title:
+      ja: 論文の数
+      en: Number of works
+    description:
+      ja: "その年に出版された論文などの数"
+      en: "Works published in the year"
+  - name: open_access_works_count
+    title:
+      ja: 無料で読める論文の数
+      en: Open access works
+  - name: cited_by_count
+    title:
+      ja: 引用された数
+      en: Citations
+    description:
+      ja: "その年に引用された数"
+      en: "Citations received in the year"

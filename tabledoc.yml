@@ -1,0 +1,64 @@
+$schema: https://tabledoc.queria.io/schemas/dataset/v1.json
+name: openalex
+title:
+  ja: 研究分野・研究機関・論文（OpenAlex）
+  en: Research Topics, Institutions and Papers (OpenAlex)
+description:
+  ja: |-
+    世界の研究分野と研究機関、日本の研究費の助成、日本の研究機関の論文を、ID でつないだデータセットです。どの大学や会社がどの分野を研究し、どの助成からどの論文が出たかを調べられます。
+
+    出典：OpenAlex（CC0 1.0）。Queria が加工したものです。
+  en: |-
+    Research topics and institutions worldwide, research grants in Japan, and papers from Japanese institutions, linked by ID. Use it to see which universities and companies work on which topics, and which papers came out of which grants.
+
+    Source: OpenAlex (CC0 1.0). Processed by Queria.
+topics:
+  - 論文
+  - 研究分野
+  - 研究機関
+  - 大学
+  - 科研費
+  - DOI
+  - ROR
+language: ja
+licenses:
+  - id: CC0-1.0
+    url: https://creativecommons.org/publicdomain/zero/1.0/
+    title: Creative Commons Zero v1.0 Universal
+    commercial_use: true
+    share_alike: false
+    attribution_required: false
+
+sources:
+  - id: openalex
+    title: OpenAlex
+    url: https://openalex.org/
+
+contributors:
+  - id: openalex
+    title: OpenAlex
+    url: https://openalex.org/
+    roles: [rightsHolder]
+
+update_frequency: quarterly
+schemas:
+  - name: fields
+    title:
+      ja: 研究分野
+      en: Research fields
+  - name: organizations
+    title:
+      ja: 研究機関
+      en: Institutions
+  - name: funding
+    title:
+      ja: 研究費
+      en: Research funding
+  - name: publications
+    title:
+      ja: 論文
+      en: Publications
+  - name: snapshot
+    title:
+      ja: 取得元のファイル
+      en: Snapshot

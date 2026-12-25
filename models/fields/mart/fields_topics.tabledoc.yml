@@ -1,0 +1,89 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 研究分野のトピック
+  en: Research topics
+description:
+  ja: |-
+    研究分野を細かく分けたトピックの一覧です。1 行が 1 トピックで、上の段の小分野・分野・領域を同じ行に持ちます。
+
+    - 段は、領域・分野・小分野・トピックの順に細かくなります
+    - 名前と説明は英語です。説明とキーワードは、OpenAlex が論文のまとまりから機械で作った文です
+  en: |-
+    Research topics, the finest level of OpenAlex's classification of research. Each row is one topic, with the subfield, field and domain above it.
+
+    - The levels, from broad to fine, are domain, field, subfield and topic
+    - Names and descriptions are in English. OpenAlex generated the descriptions and keywords from clusters of papers
+sources: [openalex]
+primary_key: [topic_id]
+columns:
+  - name: topic_id
+    title:
+      ja: トピックの ID
+      en: Topic ID
+    description:
+      ja: "OpenAlex の ID。T10017 など"
+      en: "OpenAlex ID, such as T10017"
+  - name: name
+    title:
+      ja: トピック名
+      en: Topic name
+  - name: description
+    title:
+      ja: 説明
+      en: Description
+  - name: keywords
+    title:
+      ja: キーワード
+      en: Keywords
+  - name: subfield_id
+    title:
+      ja: 小分野の ID
+      en: Subfield ID
+  - name: subfield
+    title:
+      ja: 小分野
+      en: Subfield
+    dimension: categorical
+  - name: field_id
+    title:
+      ja: 分野の ID
+      en: Field ID
+  - name: field
+    title:
+      ja: 分野
+      en: Field
+    dimension: categorical
+  - name: domain_id
+    title:
+      ja: 領域の ID
+      en: Domain ID
+  - name: domain
+    title:
+      ja: 領域
+      en: Domain
+    dimension: categorical
+  - name: works_count
+    title:
+      ja: 論文の数
+      en: Number of works
+    description:
+      ja: "世界の論文などの数"
+      en: "Works worldwide"
+  - name: cited_by_count
+    title:
+      ja: 引用された数
+      en: Citations
+  - name: wikipedia_url
+    title:
+      ja: Wikipedia の URL
+      en: Wikipedia URL
+    description:
+      ja: "英語版の記事"
+      en: "Article in English Wikipedia"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: "この行の OpenAlex のページ"
+      en: "OpenAlex page for this row"

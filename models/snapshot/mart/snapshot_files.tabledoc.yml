@@ -1,0 +1,39 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 取得元のファイル
+  en: Source files
+description:
+  ja: |-
+    このデータセットを作るときに読んだ、OpenAlex のスナップショットのファイルの一覧です。1 行が 1 ファイルです。
+  en: |-
+    Files of the OpenAlex snapshot read to build this dataset. Each row is one file.
+sources: [openalex]
+primary_key: [source_url]
+columns:
+  - name: entity
+    title:
+      ja: 中身の種類
+      en: Entity
+    dimension: categorical
+  - name: source_url
+    title:
+      ja: ファイルの URL
+      en: File URL
+  - name: snapshot_date
+    title:
+      ja: 公開日
+      en: Snapshot date
+    description:
+      ja: "OpenAlex がスナップショットを公開した日"
+      en: "Date OpenAlex released the snapshot"
+  - name: bytes
+    title:
+      ja: バイト数
+      en: Number of bytes
+  - name: record_count
+    title:
+      ja: 件数
+      en: Number of records
+    description:
+      ja: "ファイルに入っている件数。このデータセットに残した件数ではない"
+      en: "Records in the file, not the number kept in this dataset"

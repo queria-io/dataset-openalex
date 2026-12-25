@@ -1,0 +1,132 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 研究機関
+  en: Institutions
+description:
+  ja: |-
+    論文の著者が所属する世界の大学・企業・病院・官公庁などの一覧です。1 行が 1 機関です。
+
+    - 日本の企業は、ror_id から Wikidata を通して法人番号と結び付けられます
+    - 位置は機関のある都市の代表点で、建物の位置ではありません
+    - 統合や廃止で使われなくなった機関も含みます。is_active が false の行です
+  en: |-
+    Universities, companies, hospitals, public bodies and other organizations worldwide that authors of papers belong to. Each row is one institution.
+
+    - Japanese companies can be linked to their corporate numbers through Wikidata by ror_id
+    - The coordinates are a representative point of the city, not of the building
+    - Institutions that were merged or closed are included, with is_active set to false
+sources: [openalex]
+primary_key: [institution_id]
+columns:
+  - name: institution_id
+    title:
+      ja: 研究機関の ID
+      en: Institution ID
+    description:
+      ja: "OpenAlex の ID。I146399215 など"
+      en: "OpenAlex ID, such as I146399215"
+  - name: name
+    title:
+      ja: 名称
+      en: Name
+    description:
+      ja: "英語の名称。企業には国名が付く"
+      en: "Name in English. Companies have the country appended"
+  - name: alternate_names
+    title:
+      ja: 別名
+      en: Alternate names
+    description:
+      ja: "日本語など、ほかの言語の名称を含む"
+      en: "Includes names in other languages, such as Japanese"
+  - name: acronyms
+    title:
+      ja: 略称
+      en: Acronyms
+  - name: institution_type
+    title:
+      ja: 機関の種類
+      en: Institution type
+    description:
+      ja: "education・company・healthcare・facility・government・nonprofit・archive・funder・other"
+      en: "education, company, healthcare, facility, government, nonprofit, archive, funder or other"
+    dimension: categorical
+  - name: country_code
+    title:
+      ja: 国
+      en: Country
+    description:
+      ja: "ISO 3166-1 の 2 文字"
+      en: "Two-letter ISO 3166-1 code"
+    entity: country
+    dimension: categorical
+  - name: region
+    title:
+      ja: 州・都道府県
+      en: Region
+    description:
+      ja: "英語の名前。無い機関が多い"
+      en: "Name in English. Missing for many institutions"
+  - name: city
+    title:
+      ja: 都市
+      en: City
+    description:
+      ja: "英語の名前"
+      en: "Name in English"
+  - name: latitude
+    title:
+      ja: 緯度
+      en: Latitude
+  - name: longitude
+    title:
+      ja: 経度
+      en: Longitude
+  - name: ror_id
+    title:
+      ja: ROR の ID
+      en: ROR ID
+    description:
+      ja: "研究機関の国際的な ID。02956yf07 など"
+      en: "Global identifier for research organizations, such as 02956yf07"
+  - name: wikidata_id
+    title:
+      ja: Wikidata の ID
+      en: Wikidata ID
+  - name: parent_institution_ids
+    title:
+      ja: 親の機関の ID
+      en: Parent institution IDs
+    description:
+      ja: "親と、その上の機関すべて"
+      en: "The parent and all institutions above it"
+  - name: is_active
+    title:
+      ja: 活動中か
+      en: Is active
+  - name: works_count
+    title:
+      ja: 論文の数
+      en: Number of works
+  - name: cited_by_count
+    title:
+      ja: 引用された数
+      en: Citations
+  - name: h_index
+    title:
+      ja: h 指数
+      en: h-index
+    description:
+      ja: "h 回以上引用された論文が h 本ある最大の h"
+      en: "Largest h such that h works have at least h citations each"
+  - name: homepage_url
+    title:
+      ja: 公式サイトの URL
+      en: Homepage URL
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: "この行の OpenAlex のページ"
+      en: "OpenAlex page for this row"
