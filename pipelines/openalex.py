@@ -44,7 +44,7 @@ QUERIES = {
     "awards": """
         select id, display_name, funder, funder_award_id, funder_scheme, funding_type, amount, currency,
             start_date, end_date, start_year, end_year, institution_awarded, primary_topic.id as topic_id,
-            landing_page_url, provenance, funded_outputs
+            landing_page_url, provenance, funded_outputs, funded_outputs_count
         from read_parquet('{url}')
         where list_contains(list_transform(institution_awarded, lambda i: i.country_code), 'JP')
             or funder.id in (select id from funders where country_code = 'JP')

@@ -114,6 +114,9 @@ columns:
     title:
       ja: 成果の論文の数
       en: Number of works
+    description:
+      ja: "100 を超える助成では、funding.award_works の行の数より多い"
+      en: "Larger than the number of rows in funding.award_works for awards with more than 100 works"
   - name: landing_page_url
     title:
       ja: 課題のページの URL
