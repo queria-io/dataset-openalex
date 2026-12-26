@@ -1,0 +1,49 @@
+name: "openalex"
+version: "1.0.0"
+
+profile: "openalex"
+
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros", "shared/macros"]
+snapshot-paths: ["snapshots"]
+
+vars:
+  public_names: true
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+models:
+  openalex:
+    +database: openalex
+    +materialized: table
+    # raw は取得したまま、stg は型付けと列名の付け替え。どちらも mart の SQL に展開し、テーブルは作らない
+    fields:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    organizations:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    funding:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    publications:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral
+    snapshot:
+      raw:
+        +materialized: ephemeral
+      stg:
+        +materialized: ephemeral

@@ -1,0 +1,43 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 論文の著者の研究機関
+  en: Work institutions
+description:
+  ja: |-
+    論文と、著者が所属する研究機関の組です。共著の相手の海外の機関も含みます。1 行が 1 論文と 1 機関の組です。
+
+    - 機関ごとの論文の数を足すと、共著の論文が重複します
+    - 子会社や付属病院の論文は、親の機関の行にはなりません
+  en: |-
+    Pairs of a work and an institution its authors belong to, including foreign co-authors' institutions. Each row is one work and one institution.
+
+    - Adding up counts by institution counts co-authored works more than once
+    - Works by a subsidiary or an affiliated hospital are not listed under the parent institution
+sources: [openalex]
+primary_key: [institution_id, work_id]
+columns:
+  - name: institution_id
+    title:
+      ja: 研究機関の ID
+      en: Institution ID
+    description:
+      ja: "organizations.institutions の institution_id と同じ値"
+      en: "Same as institution_id in organizations.institutions"
+  - name: work_id
+    title:
+      ja: 論文の ID
+      en: Work ID
+    description:
+      ja: "publications.works の work_id と同じ値"
+      en: "Same as work_id in publications.works"
+  - name: publication_year
+    title:
+      ja: 出版年
+      en: Publication year
+  - name: author_count
+    title:
+      ja: 著者の数
+      en: Number of authors
+    description:
+      ja: "この論文の著者のうち、この機関に所属する人の数"
+      en: "Authors of the work who belong to the institution"

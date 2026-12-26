@@ -1,0 +1,130 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 研究費の助成
+  en: Research awards
+description:
+  ja: |-
+    科研費（科学研究費助成事業）など、日本の助成機関が出した研究費と、日本の研究機関が受けた研究費の一覧です。1 行が 1 件の助成です。
+
+    - 科研費の課題だけを使うときは provenance を kaken で絞ってください
+    - 助成機関の一覧からでなく論文の謝辞から見つけた助成は、番号だけで、名前と金額がありません。同じ科研費の課題が別の行にもあることがあります
+    - 研究者の氏名と研究の概要は収録していません。landing_page_url の先で読めます
+  en: |-
+    Research grants given by Japanese funders, such as KAKENHI, and grants received by Japanese institutions. Each row is one award.
+
+    - To use only KAKENHI projects, filter provenance to kaken
+    - Awards found in the acknowledgements of papers have a number but no title or amount, and may repeat a KAKENHI project listed in another row
+    - Researchers' names and project summaries are not included. They can be read at landing_page_url
+sources: [openalex]
+primary_key: [award_id]
+columns:
+  - name: award_id
+    title:
+      ja: 助成の ID
+      en: Award ID
+    description:
+      ja: "OpenAlex の ID"
+      en: "OpenAlex ID"
+  - name: name
+    title:
+      ja: 課題名
+      en: Title
+    description:
+      ja: "英語か日本語"
+      en: "In English or Japanese"
+  - name: funder_id
+    title:
+      ja: 助成機関の ID
+      en: Funder ID
+  - name: funder
+    title:
+      ja: 助成機関
+      en: Funder
+    description:
+      ja: "英語の名称"
+      en: "Name in English"
+    dimension: categorical
+  - name: award_number
+    title:
+      ja: 課題番号
+      en: Award number
+    description:
+      ja: "助成機関が付けた番号。科研費は 20K08580 など"
+      en: "Number given by the funder, such as 20K08580 for KAKENHI"
+  - name: scheme
+    title:
+      ja: 種目
+      en: Funding scheme
+    description:
+      ja: "基盤研究などの種目。英語の名称"
+      en: "Category such as Scientific Research (C)"
+    dimension: categorical
+  - name: funding_type
+    title:
+      ja: 助成の種類
+      en: Funding type
+    dimension: categorical
+  - name: amount
+    title:
+      ja: 金額
+      en: Amount
+    description:
+      ja: "全期間の金額。単位は currency"
+      en: "Amount for the whole period, in the unit of currency"
+  - name: currency
+    title:
+      ja: 通貨
+      en: Currency
+    description:
+      ja: "ISO 4217 の 3 文字"
+      en: "Three-letter ISO 4217 code"
+    dimension: categorical
+  - name: start_date
+    title:
+      ja: 開始日
+      en: Start date
+  - name: end_date
+    title:
+      ja: 終了日
+      en: End date
+  - name: start_year
+    title:
+      ja: 開始年
+      en: Start year
+  - name: end_year
+    title:
+      ja: 終了年
+      en: End year
+  - name: topic_id
+    title:
+      ja: トピックの ID
+      en: Topic ID
+    description:
+      ja: "fields.topics の topic_id と同じ値。付いていない課題が多い"
+      en: "Same as topic_id in fields.topics. Missing for many awards"
+  - name: provenance
+    title:
+      ja: 取得元
+      en: Provenance
+    description:
+      ja: "OpenAlex がこの助成を得た元。kaken は科研費のデータベース"
+      en: "Where OpenAlex got the award. kaken is the KAKENHI database"
+    dimension: categorical
+  - name: works_count
+    title:
+      ja: 成果の論文の数
+      en: Number of works
+  - name: landing_page_url
+    title:
+      ja: 課題のページの URL
+      en: Award page URL
+    description:
+      ja: "科研費は KAKEN の課題のページ"
+      en: "For KAKENHI, the project page in KAKEN"
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: "この行の OpenAlex のページ"
+      en: "OpenAlex page for this row"

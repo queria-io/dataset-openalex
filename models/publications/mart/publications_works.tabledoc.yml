@@ -1,0 +1,108 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 日本の研究機関の論文
+  en: Works from Japanese institutions
+description:
+  ja: |-
+    日本の研究機関に所属する著者が 1 人以上いる論文・本などの一覧です。1 行が 1 件です。
+
+    - 要旨と著者名は収録していません。DOI の先で読めます
+    - 種類を絞らずに数えると、学会の要旨や訂正の記事なども入ります。実験データなどの登録は入れていません。論文は work_type が article の行です
+    - 所属が分からない古い論文や日本語の論文は抜けていることがあります
+  en: |-
+    Papers, books and other works with at least one author at a Japanese institution. Each row is one work.
+
+    - Abstracts and author names are not included. They can be read through the DOI
+    - Counts without a filter on work_type include conference abstracts and errata. Registered datasets are left out. Papers are the rows where work_type is article
+    - Older papers and papers in Japanese may be missing when the affiliation is unknown
+sources: [openalex]
+primary_key: [work_id]
+columns:
+  - name: work_id
+    title:
+      ja: 論文の ID
+      en: Work ID
+    description:
+      ja: "OpenAlex の ID。W2799574880 など"
+      en: "OpenAlex ID, such as W2799574880"
+  - name: doi
+    title:
+      ja: DOI
+      en: DOI
+    description:
+      ja: "https://doi.org/ に続けると論文のページが開く"
+      en: "Append to https://doi.org/ to open the work"
+  - name: title
+    title:
+      ja: 題名
+      en: Title
+  - name: work_type
+    title:
+      ja: 種類
+      en: Work type
+    description:
+      ja: "article・book-chapter・preprint など"
+      en: "article, book-chapter, preprint and others"
+    dimension: categorical
+  - name: language
+    title:
+      ja: 言語
+      en: Language
+    description:
+      ja: "題名などから推定した言語。ISO 639-1 の 2 文字"
+      en: "Estimated language, as a two-letter ISO 639-1 code"
+    dimension: categorical
+  - name: publication_date
+    title:
+      ja: 出版日
+      en: Publication date
+    description:
+      ja: "日が分からないものは 1 日になっている"
+      en: "First day of the period when the exact day is unknown"
+  - name: publication_year
+    title:
+      ja: 出版年
+      en: Publication year
+  - name: topic_id
+    title:
+      ja: トピックの ID
+      en: Topic ID
+    description:
+      ja: "最も関係の深いトピック。fields.topics の topic_id と同じ値"
+      en: "Main topic. Same as topic_id in fields.topics"
+  - name: source_name
+    title:
+      ja: 掲載誌
+      en: Journal or source
+  - name: issn_l
+    title:
+      ja: ISSN-L
+      en: ISSN-L
+  - name: source_type
+    title:
+      ja: 掲載先の種類
+      en: Source type
+    dimension: categorical
+  - name: open_access_status
+    title:
+      ja: 公開の形
+      en: Open access status
+    description:
+      ja: "closed は有料。ほかは無料で読める"
+      en: "closed means paid. Works with other values are free to read"
+    dimension: categorical
+  - name: cited_by_count
+    title:
+      ja: 引用された数
+      en: Citations
+  - name: is_retracted
+    title:
+      ja: 撤回されたか
+      en: Is retracted
+  - name: source_url
+    title:
+      ja: 出典の URL
+      en: Source URL
+    description:
+      ja: "この行の OpenAlex のページ"
+      en: "OpenAlex page for this row"

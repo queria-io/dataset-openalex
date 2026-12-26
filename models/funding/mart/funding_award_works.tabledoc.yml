@@ -1,0 +1,30 @@
+$schema: https://tabledoc.queria.io/schemas/table/v1.json
+title:
+  ja: 助成の成果の論文
+  en: Award works
+description:
+  ja: |-
+    研究費の助成と、その成果として発表された論文の組です。1 行が 1 件の助成と 1 論文の組です。
+
+    - 日本の研究機関の著者がいない論文は、publications.works に行がありません
+  en: |-
+    Pairs of a research award and a work it funded. Each row is one award and one work.
+
+    - Works without an author at a Japanese institution have no row in publications.works
+sources: [openalex]
+primary_key: [award_id, work_id]
+columns:
+  - name: award_id
+    title:
+      ja: 助成の ID
+      en: Award ID
+    description:
+      ja: "funding.awards の award_id と同じ値"
+      en: "Same as award_id in funding.awards"
+  - name: work_id
+    title:
+      ja: 論文の ID
+      en: Work ID
+    description:
+      ja: "publications.works の work_id と同じ値"
+      en: "Same as work_id in publications.works"
