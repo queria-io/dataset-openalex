@@ -19,5 +19,7 @@ select
     nullif(landing_page_url, '') as landing_page_url,
     id as source_url,
     list_distinct(list_transform(institution_awarded, lambda i: {{ openalex_id('i.id') }})) as institution_ids,
-    list_distinct(list_transform(funded_outputs, lambda w: {{ openalex_id('w') }})) as work_ids
+    -- 配布元の一覧は 1 件の助成につき 100 論文で切れている。数は切れていない funded_outputs_count から取る
+    list_distinct(list_transform(funded_outputs, lambda w: {{ openalex_id('w') }})) as work_ids,
+    coalesce(funded_outputs_count, 0) as works_count
 from {{ ref('raw_awards') }}

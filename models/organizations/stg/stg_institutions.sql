@@ -6,7 +6,8 @@ select
     display_name_alternatives as alternate_names,
     display_name_acronyms as acronyms,
     type as institution_type,
-    country_code,
+    -- 国の名前だけがあってコードの無い機関がある。同じ名前の国のほかの機関のコードで埋める
+    coalesce(country_code, case when geo.country <> '' then max(country_code) over (partition by geo.country) end) as country_code,
     geo.region as region,
     geo.city as city,
     geo.latitude as latitude,

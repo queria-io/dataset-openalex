@@ -7,10 +7,12 @@ description:
     研究費の助成と、その成果として発表された論文の組です。1 行が 1 件の助成と 1 論文の組です。
 
     - 日本の研究機関の著者がいない論文は、publications.works に行がありません
+    - 1 件の助成につき 100 論文までです。すべての数は funding.awards の works_count にあります
   en: |-
     Pairs of a research award and a work it funded. Each row is one award and one work.
 
     - Works without an author at a Japanese institution have no row in publications.works
+    - Up to 100 works per award. The full number is works_count in funding.awards
 sources: [openalex]
 primary_key: [award_id, work_id]
 columns:

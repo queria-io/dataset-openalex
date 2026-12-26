@@ -56,8 +56,8 @@ columns:
       ja: 国
       en: Country
     description:
-      ja: "ISO 3166-1 の 2 文字"
-      en: "Two-letter ISO 3166-1 code"
+      ja: "ISO 3166-1 の 2 文字。OpenAlex にコードが無い機関は、国の名前から埋めている"
+      en: "Two-letter ISO 3166-1 code. Filled in from the country name when OpenAlex has no code"
     entity: country
     dimension: categorical
   - name: region
