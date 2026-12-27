@@ -65,3 +65,7 @@ LIMIT 20;
 ## 出典と利用条件
 
 [OpenAlex](https://openalex.org/) のスナップショットを加工しています。OpenAlex のデータは [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) で提供されています。
+
+## ライセンス
+
+このリポジトリのコードのライセンスは [MIT](LICENSE.md) です。データには適用されません。データの利用条件は、出典の説明を確認してください。
