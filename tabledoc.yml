@@ -13,13 +13,22 @@ description:
 
     Source: OpenAlex (CC0 1.0). Processed by Queria.
 topics:
-  - 論文
-  - 研究分野
-  - 研究機関
-  - 大学
-  - 科研費
-  - DOI
-  - ROR
+  ja:
+    - 論文
+    - 研究分野
+    - 研究機関
+    - 大学
+    - 科研費
+    - DOI
+    - ROR
+  en:
+    - research papers
+    - research fields
+    - research institutions
+    - universities
+    - KAKENHI
+    - DOI
+    - ROR
 language: ja
 licenses:
   - id: CC0-1.0
