@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: snapshot
+title:
+  ja: 取得元のファイル
+  en: Snapshot

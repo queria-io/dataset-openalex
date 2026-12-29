@@ -1,0 +1,5 @@
+$schema: https://fdl.queria.io/schemas/schema/v1.json
+schema: fields
+title:
+  ja: 研究分野
+  en: Research fields
